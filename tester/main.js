@@ -25,7 +25,7 @@ const $ = (id) => document.getElementById(id);
 const show = (id) => $(id).classList.remove('hidden');
 const hide = (id) => $(id).classList.add('hidden');
 
-let user = localStorage.getItem('trucardo_user') || '';
+let user = localStorage.getItem('voicelab_user') || '';
 let mode = null;
 let gIndex = 0;
 const vosk = new VoskMic();
@@ -61,7 +61,7 @@ $('enter').addEventListener('click', () => {
   const v = $('name').value.trim();
   if (!v) return $('name').focus();
   user = v;
-  localStorage.setItem('trucardo_user', user);
+  localStorage.setItem('voicelab_user', user);
   $('hi').textContent = user;
   hide('gate');
   show('modes');

@@ -1,8 +1,8 @@
 {
-  "name": "@kloutdevs/truco-voice-lab",
+  "name": "voice-lab",
   "private": true,
   "type": "module",
-  "description": "Laboratorio + recolector de datos para el pipeline de reconocimiento de voz de Trucardo (VAD + KWS + STT). No forma parte de la app web.",
+  "description": "Laboratorio + recolector de datos para reconocimiento de voz de cantos de truco (Vosk on-device, español). Modo guiado + libre con dashboard de precisión.",
   "engines": {
     "node": ">=20"
   },

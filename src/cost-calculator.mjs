@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * Calculadora de costos del pipeline de voz de Trucardo.
+ * Calculadora de costos del pipeline de voz.
  *
  * Modelo mental: los porteros (VAD + KWS) son on-device y GRATIS.
  * El único que factura es el STT (Deepgram Nova-3 streaming).
@@ -15,7 +15,7 @@
  *   node src/cost-calculator.mjs --precioMin=0.0077 --creditoUSD=200
  */
 
-// --- Precios verificados 2026-08-19 (ver Obsidian: Trucardo/Reconocimiento de voz - Diseño §12) ---
+// --- Precios verificados 2026-08-19 ---
 const DEFAULTS = {
   precioMin: 0.0077, // USD por minuto de STT streaming (Deepgram Nova-3, pay-as-you-go)
   creditoUSD: 200, // crédito inicial gratis de Deepgram (~45.000 min)
@@ -89,7 +89,7 @@ const usd4 = (n) => `US$${n.toLocaleString('en-US', { minimumFractionDigits: 4, 
 
 function imprimir(o, r) {
   console.log('\n════════════════════════════════════════════════════════════');
-  console.log('  Trucardo · Calculadora de costos de STT (Deepgram)');
+  console.log('  Voice Lab · Calculadora de costos de STT (Deepgram)');
   console.log('════════════════════════════════════════════════════════════');
   console.log('\n  Supuestos:');
   console.log(`    Cantos por partida ............ ${o.cantos}`);

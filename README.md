@@ -1,7 +1,8 @@
-# Trucardo · voice-lab
+# Voice Lab
 
-Laboratorio **aislado** + **recolector de datos** para el pipeline de reconocimiento de voz de
-Trucardo, sin tocar la app `web`. Paquete autónomo (su propio `package.json`).
+Laboratorio + **recolector de datos** para reconocimiento de voz de **cantos de truco**, on-device
+y en español (Vosk). Sirve para medir qué tan bien se reconocen los cantos y descubrir cómo los
+pronuncia la gente. Paquete autónomo (su propio `package.json`).
 
 ## App de testers (producción)
 
@@ -15,10 +16,10 @@ Trucardo, sin tocar la app `web`. Paquete autónomo (su propio `package.json`).
 
 ```bash
 # 1. Postgres local
-createdb trucardo_dev
+createdb voicelab_dev
 
 # 2. Backend (API + sirve el build)
-DATABASE_URL=postgres:///trucardo_dev ADMIN_KEY=miclave PORT=3000 npm run dev:server
+DATABASE_URL=postgres:///voicelab_dev ADMIN_KEY=miclave PORT=3000 npm run dev:server
 # 3. Frontend (Vite proxya /api → :3000)
 npm run dev     # http://localhost:5001/tester/
 ```
@@ -28,7 +29,7 @@ En producción el backend sirve el build ya compilado (`npm run build && npm sta
 ### Deploy en Railway
 
 1. **Proyecto + Postgres:** creá un proyecto en Railway y agregá el plugin **PostgreSQL**.
-2. **Servicio:** conectá este repo. Poné **Root Directory = `voice-lab`** (el backend vive acá).
+2. **Servicio:** conectá este repo de GitHub como servicio (el repo ES la raíz, no hace falta Root Directory).
    Nixpacks corre solo: `npm install` → `npm run build` → `npm start` (ver `railway.json`).
 3. **Variables** del servicio:
    - `DATABASE_URL = ${{Postgres.DATABASE_URL}}` (referencia interna de Railway; no requiere SSL).
@@ -44,7 +45,7 @@ En producción el backend sirve el build ya compilado (`npm run build && npm sta
 
 ## Experimentos (laboratorio interno)
 
-Diseño y decisiones completas: ver el vault Obsidian → `Trucardo/Reconocimiento de voz - Diseño.md`.
+Prototipos internos del pipeline de voz (VAD, KWS, comparación de motores).
 
 ## Stack objetivo
 

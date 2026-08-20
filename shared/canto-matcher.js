@@ -2,7 +2,7 @@
  * Matcher de cantos de Truco — lógica pura (sin DOM), compartida entre el experimento
  * y la app de testers. Toma la salida de Vosk (palabras) y extrae la secuencia de intents.
  *
- * Filosofía (ver Obsidian §13): MÁXIMA RECALL. Cualquier canto presente se reporta.
+ * Filosofía: MÁXIMA RECALL. Cualquier canto presente se reporta.
  * La legalidad/coherencia la decide el motor de reglas del engine (acá no se filtra).
  */
 

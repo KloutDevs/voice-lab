@@ -154,7 +154,7 @@ app.get('/api/export', requireAdmin, async (req, res) => {
         .concat(rows.map((r) => cols.map((c) => esc(typeof r[c] === 'object' ? JSON.stringify(r[c]) : r[c])).join(',')))
         .join('\n');
       res.setHeader('Content-Type', 'text/csv; charset=utf-8');
-      res.setHeader('Content-Disposition', 'attachment; filename="trucardo-logs.csv"');
+      res.setHeader('Content-Disposition', 'attachment; filename="voicelab-logs.csv"');
       return res.send(csv);
     }
     res.json(rows);

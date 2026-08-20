@@ -4,7 +4,7 @@
  * (es contenido cross-user → evitar XSS almacenado).
  */
 const $ = (id) => document.getElementById(id);
-let key = localStorage.getItem('trucardo_admin_key') || '';
+let key = localStorage.getItem('voicelab_admin_key') || '';
 
 const fmtDate = (s) => new Date(s).toLocaleString('es-AR');
 const pct = (a, b) => (b ? Math.round((a / b) * 100) : 0);
@@ -65,7 +65,7 @@ async function downloadExport(format) {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = format === 'csv' ? 'trucardo-logs.csv' : 'trucardo-logs.json';
+    a.download = format === 'csv' ? 'voicelab-logs.csv' : 'voicelab-logs.json';
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -84,7 +84,7 @@ async function load() {
     return;
   }
   const s = await r.json();
-  localStorage.setItem('trucardo_admin_key', key);
+  localStorage.setItem('voicelab_admin_key', key);
   $('gate').style.display = 'none';
   $('dash').style.display = '';
   $('updated').textContent = 'actualizado ' + new Date().toLocaleTimeString('es-AR');
