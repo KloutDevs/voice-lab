@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trucardo · voice-lab</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0e1116; color: #e6edf3;
+      }
+      .wrap { width: min(600px, 92vw); }
+      h1 { font-size: 1.4rem; margin: 0 0 4px; }
+      .sub { color: #8b949e; margin: 0 0 24px; font-size: .9rem; }
+      a.exp {
+        display: block; text-decoration: none; color: inherit;
+        background: #161b22; border: 1px solid #30363d; border-radius: 14px;
+        padding: 20px; margin-bottom: 14px; transition: border-color 120ms, transform 120ms;
+      }
+      a.exp:hover { border-color: #58a6ff; transform: translateY(-2px); }
+      a.exp h2 { margin: 0 0 6px; font-size: 1.05rem; }
+      a.exp p { margin: 0; color: #8b949e; font-size: .85rem; }
+      .badge { font-size: .7rem; padding: 2px 8px; border-radius: 999px; margin-left: 8px; vertical-align: middle; }
+      .ok { background: #14351a; color: #3fb950; }
+      .wip { background: #3a2e12; color: #d29922; }
+      .todo { background: #21262d; color: #8b949e; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🃏 Trucardo · voice-lab</h1>
+      <p class="sub">Laboratorio aislado del pipeline de voz. Cascada: VAD → KWS → STT → Intent.</p>
+
+      <a class="exp" href="/tester/" style="border-color:#3fb950">
+        <h2>🎤 Probar cantos (testers) <span class="badge ok">producción</span></h2>
+        <p>App para que la gente pruebe los cantos por voz. Modo guiado (mide precisión) + libre. Registra todo.</p>
+      </a>
+
+      <a class="exp" href="/admin/">
+        <h2>📊 Dashboard (admin) <span class="badge wip">privado</span></h2>
+        <p>Stats de reconocimiento, precisión por canto, variantes y export. Requiere clave.</p>
+      </a>
+
+      <a class="exp" href="/experiments/01-vad/">
+        <h2>Exp 1 — VAD <span class="badge ok">probado</span></h2>
+        <p>Detección de actividad de voz on-device (Silero). ¿Hay voz o no?</p>
+      </a>
+
+      <a class="exp" href="/experiments/02-vosk/">
+        <h2>Exp 2 — Vosk (español) <span class="badge wip">probando</span></h2>
+        <p>Reconocimiento on-device en español con gramática restringida a los cantos. Sin entrenar. Colapsa KWS + STT gratis.</p>
+      </a>
+
+      <a class="exp" href="/experiments/02-kws/">
+        <h2>Exp 2a — openWakeWord <span class="badge ok">plomería ok</span></h2>
+        <p>Alternativa: wake-word entrenado. Cableado validado con "hey jarvis" (inglés). Requiere entrenar "truco" en Colab.</p>
+      </a>
+
+      <a class="exp" style="opacity:.6; cursor:default" onclick="return false">
+        <h2>Exp 2b — Modelo "truco" <span class="badge todo">pendiente</span></h2>
+        <p>Entrenar el wake word "truco"/"envido" en Colab y swapear el .onnx.</p>
+      </a>
+
+      <a class="exp" style="opacity:.6; cursor:default" onclick="return false">
+        <h2>Exp 3 — STT Deepgram <span class="badge todo">pendiente</span></h2>
+        <p>Transcribir la ventana que abre el KWS. Único eslabón que factura.</p>
+      </a>
+    </div>
+  </body>
+</html>

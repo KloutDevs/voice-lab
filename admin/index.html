@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trucardo · Dashboard</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body { margin: 0; padding: 20px; font-family: system-ui, -apple-system, sans-serif; background: #0e1116; color: #e6edf3; }
+      .wrap { max-width: 1000px; margin: 0 auto; }
+      h1 { font-size: 1.3rem; } h2 { font-size: 1rem; color: #8b949e; margin-top: 28px; }
+      input, button { font: inherit; padding: 10px 14px; border-radius: 10px; border: 1px solid #30363d; background: #161b22; color: #e6edf3; }
+      button { cursor: pointer; font-weight: 600; }
+      .cards { display: flex; gap: 12px; flex-wrap: wrap; }
+      .card { background: #161b22; border: 1px solid #30363d; border-radius: 12px; padding: 16px 20px; min-width: 120px; }
+      .card .n { font-size: 1.8rem; font-weight: 800; }
+      .card .l { color: #8b949e; font-size: .8rem; }
+      table { width: 100%; border-collapse: collapse; font-size: .85rem; margin-top: 8px; }
+      th, td { text-align: left; padding: 6px 10px; border-bottom: 1px solid #21262d; }
+      th { color: #8b949e; font-weight: 600; }
+      .bar { height: 6px; background: #21262d; border-radius: 3px; overflow: hidden; margin-top: 3px; }
+      .bar > div { height: 100%; background: linear-gradient(90deg,#f85149,#d29922,#3fb950); }
+      .ok { color: #3fb950; } .bad { color: #f85149; } .muted { color: #6e7681; }
+      .toolbar { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; margin-bottom: 8px; }
+      .mono { font-family: ui-monospace, monospace; }
+      .scroll { overflow-x: auto; }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <h1>🃏 Trucardo — Dashboard de testers</h1>
+
+      <section id="gate">
+        <p class="muted">Ingresá la clave de admin (ADMIN_KEY).</p>
+        <div class="toolbar">
+          <input id="key" type="password" placeholder="clave" />
+          <button id="enter">Entrar</button>
+        </div>
+        <p id="err" class="bad"></p>
+      </section>
+
+      <section id="dash" style="display:none">
+        <div class="toolbar">
+          <button id="refresh">↻ Actualizar</button>
+          <a id="csv" href="#"><button>⬇ CSV</button></a>
+          <a id="json" href="#"><button>⬇ JSON</button></a>
+          <span class="muted" id="updated"></span>
+        </div>
+
+        <div class="cards" id="totals"></div>
+
+        <h2>Precisión por canto (modo guiado)</h2>
+        <div class="scroll"><table id="byIntent"><thead><tr><th>Canto esperado</th><th>Intentos</th><th>Aciertos</th><th>Precisión</th></tr></thead><tbody></tbody></table></div>
+
+        <h2>Textos que no detectaron nada (guiado)</h2>
+        <div class="scroll"><table id="misses"><thead><tr><th>Texto crudo</th><th>Veces</th></tr></thead><tbody></tbody></table></div>
+
+        <h2>Por usuario</h2>
+        <div class="scroll"><table id="byUser"><thead><tr><th>Usuario</th><th>Logs</th><th>Último</th></tr></thead><tbody></tbody></table></div>
+
+        <h2>Últimos 100 registros</h2>
+        <div class="scroll"><table id="recent"><thead><tr><th>Fecha/hora</th><th>Usuario</th><th>Modo</th><th>Esperado</th><th>Texto crudo</th><th>Detectado</th><th>OK</th></tr></thead><tbody></tbody></table></div>
+      </section>
+    </div>
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

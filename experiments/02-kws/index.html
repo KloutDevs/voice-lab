@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trucardo · voice-lab · Exp 2a — KWS</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0e1116; color: #e6edf3; transition: background 200ms ease;
+      }
+      body.detectado { background: #14351a; }
+      .card {
+        width: min(560px, 92vw); background: #161b22; border: 1px solid #30363d;
+        border-radius: 16px; padding: 28px; box-shadow: 0 12px 40px rgba(0,0,0,.4);
+      }
+      h1 { font-size: 1.15rem; margin: 0 0 4px; }
+      .sub { color: #8b949e; font-size: .85rem; margin: 0 0 20px; }
+      .flash {
+        font-size: 2rem; font-weight: 800; text-align: center; margin: 16px 0;
+        min-height: 2.4rem; color: #3fb950; opacity: 0; transition: opacity 120ms;
+      }
+      .flash.on { opacity: 1; }
+      label { display: block; font-size: .8rem; color: #8b949e; margin-bottom: 6px; }
+      select {
+        font: inherit; width: 100%; padding: 10px; border-radius: 8px;
+        background: #0d1117; color: #e6edf3; border: 1px solid #30363d; margin-bottom: 16px;
+      }
+      .estado { display: flex; align-items: center; gap: 10px; font-size: .95rem; margin: 8px 0 16px; color: #8b949e; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: #6e7681; }
+      .dot.voz { background: #f0a500; box-shadow: 0 0 10px #f0a500; }
+      button {
+        font: inherit; font-weight: 600; cursor: pointer; padding: 12px 20px;
+        border-radius: 10px; border: 1px solid #30363d; background: #238636; color: white;
+      }
+      button.pausar { background: #6e2222; }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      .log { margin-top: 20px; font-size: .8rem; color: #8b949e; max-height: 200px; overflow-y: auto; font-family: ui-monospace, monospace; }
+      .log div { padding: 2px 0; border-bottom: 1px solid #21262d; }
+      .log .hit { color: #3fb950; font-weight: 700; }
+      a { color: #58a6ff; font-size: .8rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🗣️ Exp 2a — Keyword Spotting (cableado)</h1>
+      <p class="sub">
+        openWakeWord on-device (VAD + KWS combinados). Valida la plomería con un modelo YA entrenado.
+        El modelo de "truco" se entrena aparte (Exp 2b).
+      </p>
+
+      <label for="kw">Palabra a detectar (modelo pre-entrenado)</label>
+      <select id="kw">
+        <option value="hey_jarvis">hey jarvis</option>
+        <option value="alexa">alexa</option>
+        <option value="hey_mycroft">hey mycroft</option>
+      </select>
+
+      <div class="flash" id="flash">🎯 ¡DETECTADO!</div>
+
+      <div class="estado">
+        <span class="dot" id="dot"></span>
+        <span id="estado-txt">Detenido</span>
+      </div>
+
+      <div style="margin: 8px 0 16px">
+        <div style="font-size:.75rem;color:#8b949e;margin-bottom:4px">
+          score en vivo — <span id="score-now">0.000</span>
+          &nbsp;·&nbsp; pico: <span id="score-peak" style="color:#3fb950">0.000</span>
+          &nbsp;·&nbsp; umbral: <span id="thr">0.30</span>
+        </div>
+        <div style="background:#0d1117;border:1px solid #30363d;border-radius:8px;height:18px;overflow:hidden;position:relative">
+          <div id="score-bar" style="height:100%;width:0%;background:linear-gradient(90deg,#3fb950,#d29922,#f85149);transition:width 60ms"></div>
+          <div id="thr-line" style="position:absolute;top:0;left:30%;width:2px;height:100%;background:#58a6ff"></div>
+        </div>
+      </div>
+
+      <p>
+        <button id="btn-start">▶ Empezar a escuchar</button>
+        <button id="btn-pause" class="pausar" disabled>⏸ Detener</button>
+      </p>
+
+      <div class="log" id="log"></div>
+      <p style="margin-top:16px"><a href="/">← volver al menú</a></p>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>

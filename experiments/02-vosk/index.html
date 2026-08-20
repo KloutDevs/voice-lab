@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Trucardo · voice-lab · Exp 2 (Vosk)</title>
+    <style>
+      :root { color-scheme: dark; }
+      * { box-sizing: border-box; }
+      body {
+        margin: 0; min-height: 100vh; display: grid; place-items: center;
+        font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+        background: #0e1116; color: #e6edf3; transition: background 200ms ease;
+      }
+      body.hit { background: #14351a; }
+      .card {
+        width: min(620px, 92vw); background: #161b22; border: 1px solid #30363d;
+        border-radius: 16px; padding: 28px; box-shadow: 0 12px 40px rgba(0,0,0,.4);
+      }
+      h1 { font-size: 1.15rem; margin: 0 0 4px; }
+      .sub { color: #8b949e; font-size: .85rem; margin: 0 0 20px; }
+      .intent {
+        font-size: 2rem; font-weight: 800; text-align: center; min-height: 2.4rem;
+        margin: 12px 0; color: #3fb950; opacity: 0; transition: opacity 120ms;
+      }
+      .intent.on { opacity: 1; }
+      .partial {
+        min-height: 1.4rem; font-family: ui-monospace, monospace; color: #d29922;
+        background: #0d1117; border: 1px solid #30363d; border-radius: 8px; padding: 10px 12px; margin: 10px 0;
+      }
+      .estado { display: flex; align-items: center; gap: 10px; font-size: .9rem; margin: 8px 0 14px; color: #8b949e; }
+      .dot { width: 12px; height: 12px; border-radius: 50%; background: #6e7681; }
+      .dot.on { background: #3fb950; box-shadow: 0 0 10px #3fb950; }
+      .vocab { font-size: .75rem; color: #6e7681; margin: 4px 0 16px; line-height: 1.6; }
+      .vocab b { color: #8b949e; }
+      button {
+        font: inherit; font-weight: 600; cursor: pointer; padding: 12px 20px;
+        border-radius: 10px; border: 1px solid #30363d; background: #238636; color: white;
+      }
+      button.pausar { background: #6e2222; }
+      button:disabled { opacity: .5; cursor: not-allowed; }
+      .log { margin-top: 18px; font-size: .8rem; color: #8b949e; max-height: 200px; overflow-y: auto; font-family: ui-monospace, monospace; }
+      .log div { padding: 2px 0; border-bottom: 1px solid #21262d; }
+      .log .hit { color: #3fb950; font-weight: 700; }
+      a { color: #58a6ff; font-size: .8rem; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>🎯 Exp 2 — Vosk (gramática restringida, español)</h1>
+      <p class="sub">
+        Reconocimiento on-device en español, forzado al vocabulario de cantos. Sin entrenar nada.
+        Vosk devuelve LA PALABRA → colapsa KWS + STT en un paso gratis.
+      </p>
+
+      <p class="vocab">
+        <b>Cantos:</b> truco · retruco · vale cuatro · envido · real envido · falta envido ·
+        flor · contra flor al resto · quiero · no quiero · mazo<br/>
+        <b>Multi-canto:</b> "envido truco", "flor y truco" → detecta la secuencia (sin importar el orden
+        ni la charla alrededor). Máxima recall: cualquier canto presente se reporta. La legalidad/coherencia
+        la valida el motor de reglas del engine.
+      </p>
+
+      <label style="display:flex; align-items:center; gap:8px; font-size:.85rem; color:#e6edf3; margin-bottom:12px; cursor:pointer">
+        <input type="checkbox" id="grammar-toggle" checked />
+        Gramática restringida (destildá para modo <b>vocabulario abierto</b>)
+      </label>
+
+      <div class="intent" id="intent">🎯</div>
+      <div class="partial" id="partial">…</div>
+
+      <div class="estado">
+        <span class="dot" id="dot"></span>
+        <span id="estado-txt">Detenido</span>
+      </div>
+
+      <p>
+        <button id="btn-start" disabled>▶ Cargando modelo…</button>
+        <button id="btn-pause" class="pausar" disabled>⏸ Detener</button>
+      </p>
+
+      <div class="log" id="log"></div>
+      <p style="margin-top:16px"><a href="/">← volver al menú</a></p>
+    </div>
+
+    <script type="module" src="./main.js"></script>
+  </body>
+</html>
