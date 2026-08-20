@@ -14,7 +14,12 @@ import { dirname, join } from 'node:path';
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const DIST = join(__dirname, '..', 'dist');
 const PORT = process.env.PORT || 3000;
-const ADMIN_KEY = process.env.ADMIN_KEY || 'trucardo'; // cambiar en producción vía env
+// Fail-closed: sin ADMIN_KEY no arranca (nada de default público en repo abierto).
+const ADMIN_KEY = process.env.ADMIN_KEY;
+if (!ADMIN_KEY) {
+  console.error('Falta la env var ADMIN_KEY (clave del dashboard). Abortando.');
+  process.exit(1);
+}
 
 // En Railway usá la URL de la RED INTERNA (postgres.railway.internal): no requiere SSL,
 // así no deshabilitamos la verificación TLS. Solo si conectás por la URL pública

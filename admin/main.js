@@ -54,8 +54,29 @@ function precisionCell(aciertos, intentos) {
   return wrap;
 }
 
+// La clave viaja SIEMPRE en el header x-admin-key (nunca en la URL: evita logs/historial/referrer).
+const authHeaders = () => ({ 'x-admin-key': key });
+
+async function downloadExport(format) {
+  try {
+    const r = await fetch(`/api/export?format=${format}`, { headers: authHeaders() });
+    if (!r.ok) return alert('Error al exportar (' + r.status + ')');
+    const blob = await r.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = format === 'csv' ? 'trucardo-logs.csv' : 'trucardo-logs.json';
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (e) {
+    alert('Error al exportar: ' + e.message);
+  }
+}
+
 async function load() {
-  const r = await fetch(`/api/stats?key=${encodeURIComponent(key)}`);
+  const r = await fetch('/api/stats', { headers: authHeaders() });
   if (r.status === 401) {
     $('err').textContent = 'Clave incorrecta.';
     $('gate').style.display = '';
@@ -67,8 +88,6 @@ async function load() {
   $('gate').style.display = 'none';
   $('dash').style.display = '';
   $('updated').textContent = 'actualizado ' + new Date().toLocaleTimeString('es-AR');
-  $('csv').href = `/api/export?format=csv&key=${encodeURIComponent(key)}`;
-  $('json').href = `/api/export?format=json&key=${encodeURIComponent(key)}`;
 
   const t = s.totals || {};
   $('totals').replaceChildren(
@@ -109,5 +128,13 @@ $('enter').addEventListener('click', () => {
 });
 $('key').addEventListener('keydown', (e) => e.key === 'Enter' && $('enter').click());
 $('refresh').addEventListener('click', load);
+$('csv').addEventListener('click', (e) => {
+  e.preventDefault();
+  downloadExport('csv');
+});
+$('json').addEventListener('click', (e) => {
+  e.preventDefault();
+  downloadExport('json');
+});
 
 if (key) load();
